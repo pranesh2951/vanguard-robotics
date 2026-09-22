@@ -1,0 +1,6 @@
+{
+  "name": "RPF-VANGUARD Command & Tactical Dispatch",
+  "description": "Tactical Field Terminal for Railway Protection Force interfacing with the VANGUARD autonomous threat detection quadruped robot.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
