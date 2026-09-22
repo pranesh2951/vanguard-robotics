@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-surface-bg: #0A0E17;
+    --color-card-bg: #161F30;
+    --color-cyan-accent: #00E5FF;
+    --color-hazard-red: #FF1744;
+    --color-warn-amber: #FFB300;
+    --color-tactical-green: #00E676;
+  }
+
+  body {
+    background-color: #0A0E17;
+    color: #E2E8F0;
+    font-family: 'Rajdhani', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    user-select: none;
+    overflow-x: hidden;
+  }
+
+  .font-mono-tactical {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .font-display-tactical {
+    font-family: 'Chakra Petch', sans-serif;
+  }
+}
+
+/* Tactical HUD scanlines and grid styling */
+.tactical-grid {
+  background-size: 24px 24px;
+  background-image: 
+    linear-gradient(to right, rgba(0, 229, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 229, 255, 0.05) 1px, transparent 1px);
+}
+
+.tactical-scanline {
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0),
+    rgba(0, 229, 255, 0.08) 50%,
+    rgba(255,255,255,0)
+  );
+  animation: scanline 4s linear infinite;
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(1000%); }
+}
+
+.hazard-stripes {
+  background: repeating-linear-gradient(
+    -45deg,
+    #FF1744,
+    #FF1744 10px,
+    #161F30 10px,
+    #161F30 20px
+  );
+}
+
+.hazard-stripes-subtle {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 23, 68, 0.2),
+    rgba(255, 23, 68, 0.2) 8px,
+    rgba(22, 31, 48, 0.5) 8px,
+    rgba(22, 31, 48, 0.5) 16px
+  );
+}
+
+.cyber-glow {
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.35);
+}
+
+.hazard-glow {
+  box-shadow: 0 0 20px rgba(255, 23, 68, 0.5);
+}
+
