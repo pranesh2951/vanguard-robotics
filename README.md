@@ -1,17 +1,35 @@
 # Vanguard Robotics — Tactical Dispatch & Simulation
 
-Consolidated engineering repository combining the **RPF Vanguard Command & Tactical Dispatch** frontends (1/2) and **Vanguard Robotics Simulation** (2/3) developed by **Team Grus Minions (grusminions)**.
+Consolidated engineering repository combining the **RPF Vanguard Command & Tactical Dispatch** frontends (`v1` / `v2`) and **Vanguard Robotics Simulation** (`v2` / `v3`) developed by **Team Grus Minions (`grusminions`)**.
+
+## Architecture (Simulated)
+
+```mermaid
+flowchart LR
+    UI["Tactical Dispatch UI\n(React + TypeScript)"] <--> Sim["Kinematics & Scenario Simulation\n(simulation/)"]
+    UI --> Py["Auxiliary Python Scripts\n(app.py / main.py)"]
+    UI --> Vault["Audit & Telemetry Views\n(Simulated Data)"]
+```
+
+> **Simulation Notice:** All robotic telemetry, threat radar, and dispatch behaviors in this repository are **simulated prototypes**. No physical robotic hardware integration is active here.
 
 ## Repository Structure
-- pf-vanguard-command-&-tactical-dispatch/ — v1 command prototype
-- pf-vanguard-command-&-tactical-dispatch_v2/ — latest v2 command & dispatch UI
-- simulation/ — merged from anguard_robo_simulation (Vanguard_simulation_v2/, anguard_simulation_v3/, .devcontainer/)
+
+- `rpf-vanguard-command-&-tactical-dispatch/` — v1 command prototype
+- `rpf-vanguard-command-&-tactical-dispatch_v2/` — v2 command & dispatch UI
+- `simulation/` — Simulation modules (`Vanguard_simulation_v2/`, `.devcontainer/`) merged with commit history preserved
+- `.github/workflows/ci.yml` — Automated Python syntax CI check
 
 ## Technology Stack
-TypeScript · Python · Dart · CSS · HTML
+
+TypeScript · React · Python · Dart · CSS · HTML
+
+## Validation & Status
+
+- **Maturity:** `Prototype`
+- **CI:** Python `compileall` workflow passing on `main`. Cached `.pyc` artifacts removed and gitignored.
+- **Limitations:** Frontend build & automated unit tests are pending manifest normalization.
 
 ## Attribution & License
-Original authorship: **Grus_minions** (full commit history preserved via git subtree). See [ATTRIBUTION.md](./ATTRIBUTION.md) and [LICENSE](./LICENSE) (Apache-2.0).
 
-## Status
-**PROTOTYPE** — Consolidated hackathon/R&D repository. Automated tests and deployment checks are pending.
+Original authorship: **Team Grus Minions (`grusminions`)** with commit history preserved via `git subtree`. See [ATTRIBUTION.md](./ATTRIBUTION.md) and [LICENSE](./LICENSE) (Apache-2.0).
